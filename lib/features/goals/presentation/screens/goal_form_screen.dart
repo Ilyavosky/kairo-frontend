@@ -241,6 +241,8 @@ class _GoalFormState extends ConsumerState<_GoalForm> {
               label: 'Categoría',
               placeholder: 'Selecciona una categoría',
               icon: Icons.category_outlined,
+              helperText:
+                  'Solo cuenta el tiempo que registres en esta categoría.',
               fieldKey: _categoryFieldKey,
               value: categoryName,
               validator: () => GoalValidator.category(_categoryId),
@@ -299,7 +301,26 @@ class _GoalFormState extends ConsumerState<_GoalForm> {
                   ? null
                   : (selection) => setState(() => _period = selection.first),
             ),
+            const SizedBox(height: KairoSpacing.xs),
+            Text(switch (_period) {
+              GoalPeriod.day => 'Empieza en cero cada día.',
+              GoalPeriod.week => 'Empieza en cero cada lunes.',
+              GoalPeriod.month => 'Empieza en cero el día 1 de cada mes.',
+            }, style: theme.textTheme.bodySmall),
             const SizedBox(height: KairoSpacing.xl),
+            Text(
+              _type == GoalType.time
+                  ? 'Mínimo de tiempo'
+                  : 'Mínimo de registros',
+              style: theme.textTheme.titleSmall?.copyWith(fontSize: 16),
+            ),
+            const SizedBox(height: KairoSpacing.xs),
+            Text(
+              'La meta se cumple cuando llegas a este mínimo; pasarte no '
+              'cuenta en contra.',
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: KairoSpacing.sm),
             if (_type == GoalType.time)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,

@@ -79,6 +79,9 @@ void main() {
       goalsApi: goalsApi,
       categoriesApi: FakeCategoriesApi(categories: [study, exercise]),
     );
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.tap(find.text('Metas'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Estudio'));

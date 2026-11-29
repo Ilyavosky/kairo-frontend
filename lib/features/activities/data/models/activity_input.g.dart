@@ -17,6 +17,7 @@ _ActivityInput _$ActivityInputFromJson(Map<String, dynamic> json) =>
           ? null
           : DateTime.parse(json['vence_en'] as String),
       subjectId: json['materia_id'] as String?,
+      status: $enumDecodeNullable(_$ActivityStatusEnumMap, json['estado']),
     );
 
 Map<String, dynamic> _$ActivityInputToJson(_ActivityInput instance) =>
@@ -28,10 +29,18 @@ Map<String, dynamic> _$ActivityInputToJson(_ActivityInput instance) =>
       'descripcion': instance.description,
       'vence_en': instance.dueAt?.toIso8601String(),
       'materia_id': instance.subjectId,
+      'estado': ?_$ActivityStatusEnumMap[instance.status],
     };
 
 const _$ActivityModalityEnumMap = {
   ActivityModality.inPerson: 'presencial',
   ActivityModality.online: 'en_linea',
   ActivityModality.hybrid: 'mixta',
+};
+
+const _$ActivityStatusEnumMap = {
+  ActivityStatus.pending: 'pendiente',
+  ActivityStatus.inProgress: 'en_progreso',
+  ActivityStatus.completed: 'completada',
+  ActivityStatus.cancelled: 'cancelada',
 };

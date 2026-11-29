@@ -20,6 +20,7 @@ import 'package:kairo/features/activities/presentation/controllers/activity_form
 import 'package:kairo/features/activities/presentation/widgets/picker_field.dart';
 import 'package:kairo/features/subjects/data/models/subject.dart';
 import 'package:kairo/features/subjects/data/subjects_api.dart';
+import 'package:kairo/features/subjects/presentation/widgets/quick_subject_dialog.dart';
 import 'package:kairo/features/tags/presentation/widgets/activity_tags_section.dart';
 
 class ActivityFormScreen extends ConsumerWidget {
@@ -101,6 +102,9 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
   DateTime? _dueAt;
   late int _priority;
   late ActivityModality _modality;
+  late ActivityStatus _status;
+
+  static const _newSubjectValue = '__nueva_materia__';
 
   @override
   void initState() {
@@ -118,7 +122,11 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
     _dueAt = activity?.dueAt?.toLocal();
     _priority = activity?.priority ?? 3;
     _modality = activity?.modality ?? ActivityModality.inPerson;
+    _status = _editableStatus(activity?.status);
   }
+
+  ActivityStatus _editableStatus(ActivityStatus? status) =>
+      status == ActivityStatus.inProgress ? status! : ActivityStatus.pending;
 
   String? _titleFromDraft(String? draft) {
     if (draft == null || draft.isEmpty) {
@@ -150,11 +158,20 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
       options: [
         const PickerOption(null, 'Sin materia'),
         for (final subject in subjects) PickerOption(subject.id, subject.name),
+        const PickerOption(_newSubjectValue, '+ Crear materia nueva'),
       ],
     );
-    if (choice != null && mounted) {
-      setState(() => _subjectId = choice.value);
+    if (choice == null || !mounted) {
+      return;
     }
+    if (choice.value == _newSubjectValue) {
+      final created = await showQuickSubjectDialog(context);
+      if (created != null && mounted) {
+        setState(() => _subjectId = created.id);
+      }
+      return;
+    }
+    setState(() => _subjectId = choice.value);
   }
 
   Future<void> _pickCategory() async {
@@ -239,12 +256,15 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
             modality: _modality,
             subjectId: _subjectId,
             categoryId: categoryId,
+            status: _editingOpen ? _status : null,
           ),
         );
     if (saved && mounted) {
       context.pop(true);
     }
   }
+
+  bool get _editingOpen => widget.activity?.status.isOpen ?? false;
 
   Future<void> _toggleStatus(Activity activity) async {
     final done = await ref
@@ -303,6 +323,7 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
               label: 'Título',
               controller: _titleController,
               hint: 'Ej. Reporte de práctica 3',
+              helperText: 'Nombre corto de lo que tienes que hacer.',
               icon: Icons.edit_note,
               textInputAction: TextInputAction.next,
               validator: ActivityValidator.title,
@@ -313,6 +334,7 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
               label: 'Descripción (opcional)',
               controller: _descriptionController,
               hint: 'Detalles, instrucciones o enlaces',
+              helperText: 'Notas para ti: instrucciones, enlaces o requisitos.',
               keyboardType: TextInputType.multiline,
               minLines: 3,
               maxLines: 5,
@@ -321,8 +343,11 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
             ),
             const SizedBox(height: KairoSpacing.xl),
             PickerField(
-              label: 'Materia',
+              label: 'Materia (opcional)',
               placeholder: 'Sin materia',
+              helperText:
+                  'Agrupa la actividad por curso. Si no está en la '
+                  'lista, elige "Crear materia nueva".',
               icon: Icons.menu_book,
               value: subjectId == null
                   ? null
@@ -341,6 +366,9 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
               label: 'Categoría',
               placeholder: 'Selecciona una categoría',
               icon: Icons.category_outlined,
+              helperText:
+                  'Tipo de trabajo (estudio, proyecto, etc.). Las metas '
+                  'y el cronómetro usan la categoría.',
               fieldKey: _categoryFieldKey,
               value: _nameOf<ActivityCategory>(
                 categories,
@@ -357,6 +385,9 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
               label: 'Fecha de entrega (opcional)',
               placeholder: 'Sin fecha de entrega',
               icon: Icons.event,
+              helperText:
+                  'Aparece en tu agenda y marca la actividad como '
+                  'vencida si pasa.',
               value: due == null
                   ? null
                   : '${DueLabel.shortDate(due)} ${due.year}, '
@@ -404,6 +435,43 @@ class _ActivityFormState extends ConsumerState<_ActivityForm> {
                   ? null
                   : (selection) => setState(() => _modality = selection.first),
             ),
+            const SizedBox(height: KairoSpacing.xs),
+            Text(
+              'Dónde se realiza: en persona, en línea o mixta.',
+              style: theme.textTheme.bodySmall,
+            ),
+            if (_editingOpen) ...[
+              const SizedBox(height: KairoSpacing.xl),
+              Text(
+                'Estado',
+                style: theme.textTheme.titleSmall?.copyWith(fontSize: 16),
+              ),
+              const SizedBox(height: KairoSpacing.sm),
+              SegmentedButton<ActivityStatus>(
+                showSelectedIcon: false,
+                segments: const [
+                  ButtonSegment(
+                    value: ActivityStatus.pending,
+                    label: Text('Pendiente'),
+                  ),
+                  ButtonSegment(
+                    value: ActivityStatus.inProgress,
+                    label: Text('En progreso'),
+                  ),
+                ],
+                selected: {_status},
+                onSelectionChanged: loading
+                    ? null
+                    : (selection) => setState(() => _status = selection.first),
+              ),
+              const SizedBox(height: KairoSpacing.xs),
+              Text(
+                _status == ActivityStatus.inProgress
+                    ? 'Ya empezaste esta actividad.'
+                    : 'Todavía no la empiezas.',
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
             if (activity != null) ...[
               const SizedBox(height: KairoSpacing.xl),
               ActivityTagsSection(activityId: activity.id),

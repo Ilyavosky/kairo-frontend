@@ -11,6 +11,7 @@ class PickerField extends StatelessWidget {
     this.onClear,
     this.validator,
     this.fieldKey,
+    this.helperText,
     this.enabled = true,
     super.key,
   });
@@ -23,6 +24,7 @@ class PickerField extends StatelessWidget {
   final VoidCallback? onClear;
   final String? Function()? validator;
   final GlobalKey<FormFieldState<String>>? fieldKey;
+  final String? helperText;
   final bool enabled;
 
   @override
@@ -47,6 +49,8 @@ class PickerField extends StatelessWidget {
               decoration: InputDecoration(
                 enabled: enabled,
                 hintText: placeholder,
+                helperText: helperText,
+                helperMaxLines: 3,
                 errorText: field.errorText,
                 prefixIcon: Icon(icon, color: theme.colorScheme.primary),
                 suffixIcon: text != null && clear != null

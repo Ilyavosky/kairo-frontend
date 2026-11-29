@@ -95,7 +95,7 @@ void main() {
     expect(find.text('Semanal · Tiempo · Esta semana'), findsOneWidget);
     expect(find.text('1 h 30 min de 5 h'), findsOneWidget);
     expect(find.text('30 %'), findsOneWidget);
-    expect(find.text('En progreso'), findsOneWidget);
+    expect(find.text('Por cumplir'), findsOneWidget);
 
     expect(find.text('Ejercicio'), findsOneWidget);
     expect(find.text('1 de 1 registro'), findsOneWidget);

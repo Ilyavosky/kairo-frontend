@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ActivityInput {
 
-@JsonKey(name: 'titulo') String get title;@JsonKey(name: 'prioridad') int get priority;@JsonKey(name: 'modalidad') ActivityModality get modality;@JsonKey(name: 'categoria_id') String get categoryId;@JsonKey(name: 'descripcion') String? get description;@JsonKey(name: 'vence_en') DateTime? get dueAt;@JsonKey(name: 'materia_id') String? get subjectId;
+@JsonKey(name: 'titulo') String get title;@JsonKey(name: 'prioridad') int get priority;@JsonKey(name: 'modalidad') ActivityModality get modality;@JsonKey(name: 'categoria_id') String get categoryId;@JsonKey(name: 'descripcion') String? get description;@JsonKey(name: 'vence_en') DateTime? get dueAt;@JsonKey(name: 'materia_id') String? get subjectId;@JsonKey(name: 'estado', includeIfNull: false) ActivityStatus? get status;
 /// Create a copy of ActivityInput
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ActivityInputCopyWith<ActivityInput> get copyWith => _$ActivityInputCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActivityInput&&(identical(other.title, title) || other.title == title)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.modality, modality) || other.modality == modality)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.description, description) || other.description == description)&&(identical(other.dueAt, dueAt) || other.dueAt == dueAt)&&(identical(other.subjectId, subjectId) || other.subjectId == subjectId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActivityInput&&(identical(other.title, title) || other.title == title)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.modality, modality) || other.modality == modality)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.description, description) || other.description == description)&&(identical(other.dueAt, dueAt) || other.dueAt == dueAt)&&(identical(other.subjectId, subjectId) || other.subjectId == subjectId)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,title,priority,modality,categoryId,description,dueAt,subjectId);
+int get hashCode => Object.hash(runtimeType,title,priority,modality,categoryId,description,dueAt,subjectId,status);
 
 @override
 String toString() {
-  return 'ActivityInput(title: $title, priority: $priority, modality: $modality, categoryId: $categoryId, description: $description, dueAt: $dueAt, subjectId: $subjectId)';
+  return 'ActivityInput(title: $title, priority: $priority, modality: $modality, categoryId: $categoryId, description: $description, dueAt: $dueAt, subjectId: $subjectId, status: $status)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $ActivityInputCopyWith<$Res>  {
   factory $ActivityInputCopyWith(ActivityInput value, $Res Function(ActivityInput) _then) = _$ActivityInputCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'titulo') String title,@JsonKey(name: 'prioridad') int priority,@JsonKey(name: 'modalidad') ActivityModality modality,@JsonKey(name: 'categoria_id') String categoryId,@JsonKey(name: 'descripcion') String? description,@JsonKey(name: 'vence_en') DateTime? dueAt,@JsonKey(name: 'materia_id') String? subjectId
+@JsonKey(name: 'titulo') String title,@JsonKey(name: 'prioridad') int priority,@JsonKey(name: 'modalidad') ActivityModality modality,@JsonKey(name: 'categoria_id') String categoryId,@JsonKey(name: 'descripcion') String? description,@JsonKey(name: 'vence_en') DateTime? dueAt,@JsonKey(name: 'materia_id') String? subjectId,@JsonKey(name: 'estado', includeIfNull: false) ActivityStatus? status
 });
 
 
@@ -65,7 +65,7 @@ class _$ActivityInputCopyWithImpl<$Res>
 
 /// Create a copy of ActivityInput
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? priority = null,Object? modality = null,Object? categoryId = null,Object? description = freezed,Object? dueAt = freezed,Object? subjectId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? priority = null,Object? modality = null,Object? categoryId = null,Object? description = freezed,Object? dueAt = freezed,Object? subjectId = freezed,Object? status = freezed,}) {
   return _then(_self.copyWith(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
@@ -74,7 +74,8 @@ as ActivityModality,categoryId: null == categoryId ? _self.categoryId : category
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,dueAt: freezed == dueAt ? _self.dueAt : dueAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,subjectId: freezed == subjectId ? _self.subjectId : subjectId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ActivityStatus?,
   ));
 }
 
@@ -159,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'titulo')  String title, @JsonKey(name: 'prioridad')  int priority, @JsonKey(name: 'modalidad')  ActivityModality modality, @JsonKey(name: 'categoria_id')  String categoryId, @JsonKey(name: 'descripcion')  String? description, @JsonKey(name: 'vence_en')  DateTime? dueAt, @JsonKey(name: 'materia_id')  String? subjectId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'titulo')  String title, @JsonKey(name: 'prioridad')  int priority, @JsonKey(name: 'modalidad')  ActivityModality modality, @JsonKey(name: 'categoria_id')  String categoryId, @JsonKey(name: 'descripcion')  String? description, @JsonKey(name: 'vence_en')  DateTime? dueAt, @JsonKey(name: 'materia_id')  String? subjectId, @JsonKey(name: 'estado', includeIfNull: false)  ActivityStatus? status)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ActivityInput() when $default != null:
-return $default(_that.title,_that.priority,_that.modality,_that.categoryId,_that.description,_that.dueAt,_that.subjectId);case _:
+return $default(_that.title,_that.priority,_that.modality,_that.categoryId,_that.description,_that.dueAt,_that.subjectId,_that.status);case _:
   return orElse();
 
 }
@@ -180,10 +181,10 @@ return $default(_that.title,_that.priority,_that.modality,_that.categoryId,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'titulo')  String title, @JsonKey(name: 'prioridad')  int priority, @JsonKey(name: 'modalidad')  ActivityModality modality, @JsonKey(name: 'categoria_id')  String categoryId, @JsonKey(name: 'descripcion')  String? description, @JsonKey(name: 'vence_en')  DateTime? dueAt, @JsonKey(name: 'materia_id')  String? subjectId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'titulo')  String title, @JsonKey(name: 'prioridad')  int priority, @JsonKey(name: 'modalidad')  ActivityModality modality, @JsonKey(name: 'categoria_id')  String categoryId, @JsonKey(name: 'descripcion')  String? description, @JsonKey(name: 'vence_en')  DateTime? dueAt, @JsonKey(name: 'materia_id')  String? subjectId, @JsonKey(name: 'estado', includeIfNull: false)  ActivityStatus? status)  $default,) {final _that = this;
 switch (_that) {
 case _ActivityInput():
-return $default(_that.title,_that.priority,_that.modality,_that.categoryId,_that.description,_that.dueAt,_that.subjectId);case _:
+return $default(_that.title,_that.priority,_that.modality,_that.categoryId,_that.description,_that.dueAt,_that.subjectId,_that.status);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +201,10 @@ return $default(_that.title,_that.priority,_that.modality,_that.categoryId,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'titulo')  String title, @JsonKey(name: 'prioridad')  int priority, @JsonKey(name: 'modalidad')  ActivityModality modality, @JsonKey(name: 'categoria_id')  String categoryId, @JsonKey(name: 'descripcion')  String? description, @JsonKey(name: 'vence_en')  DateTime? dueAt, @JsonKey(name: 'materia_id')  String? subjectId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'titulo')  String title, @JsonKey(name: 'prioridad')  int priority, @JsonKey(name: 'modalidad')  ActivityModality modality, @JsonKey(name: 'categoria_id')  String categoryId, @JsonKey(name: 'descripcion')  String? description, @JsonKey(name: 'vence_en')  DateTime? dueAt, @JsonKey(name: 'materia_id')  String? subjectId, @JsonKey(name: 'estado', includeIfNull: false)  ActivityStatus? status)?  $default,) {final _that = this;
 switch (_that) {
 case _ActivityInput() when $default != null:
-return $default(_that.title,_that.priority,_that.modality,_that.categoryId,_that.description,_that.dueAt,_that.subjectId);case _:
+return $default(_that.title,_that.priority,_that.modality,_that.categoryId,_that.description,_that.dueAt,_that.subjectId,_that.status);case _:
   return null;
 
 }
@@ -215,7 +216,7 @@ return $default(_that.title,_that.priority,_that.modality,_that.categoryId,_that
 @JsonSerializable()
 
 class _ActivityInput implements ActivityInput {
-  const _ActivityInput({@JsonKey(name: 'titulo') required this.title, @JsonKey(name: 'prioridad') required this.priority, @JsonKey(name: 'modalidad') required this.modality, @JsonKey(name: 'categoria_id') required this.categoryId, @JsonKey(name: 'descripcion') this.description, @JsonKey(name: 'vence_en') this.dueAt, @JsonKey(name: 'materia_id') this.subjectId});
+  const _ActivityInput({@JsonKey(name: 'titulo') required this.title, @JsonKey(name: 'prioridad') required this.priority, @JsonKey(name: 'modalidad') required this.modality, @JsonKey(name: 'categoria_id') required this.categoryId, @JsonKey(name: 'descripcion') this.description, @JsonKey(name: 'vence_en') this.dueAt, @JsonKey(name: 'materia_id') this.subjectId, @JsonKey(name: 'estado', includeIfNull: false) this.status});
   factory _ActivityInput.fromJson(Map<String, dynamic> json) => _$ActivityInputFromJson(json);
 
 @override@JsonKey(name: 'titulo') final  String title;
@@ -225,6 +226,7 @@ class _ActivityInput implements ActivityInput {
 @override@JsonKey(name: 'descripcion') final  String? description;
 @override@JsonKey(name: 'vence_en') final  DateTime? dueAt;
 @override@JsonKey(name: 'materia_id') final  String? subjectId;
+@override@JsonKey(name: 'estado', includeIfNull: false) final  ActivityStatus? status;
 
 /// Create a copy of ActivityInput
 /// with the given fields replaced by the non-null parameter values.
@@ -239,16 +241,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActivityInput&&(identical(other.title, title) || other.title == title)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.modality, modality) || other.modality == modality)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.description, description) || other.description == description)&&(identical(other.dueAt, dueAt) || other.dueAt == dueAt)&&(identical(other.subjectId, subjectId) || other.subjectId == subjectId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActivityInput&&(identical(other.title, title) || other.title == title)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.modality, modality) || other.modality == modality)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.description, description) || other.description == description)&&(identical(other.dueAt, dueAt) || other.dueAt == dueAt)&&(identical(other.subjectId, subjectId) || other.subjectId == subjectId)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,title,priority,modality,categoryId,description,dueAt,subjectId);
+int get hashCode => Object.hash(runtimeType,title,priority,modality,categoryId,description,dueAt,subjectId,status);
 
 @override
 String toString() {
-  return 'ActivityInput(title: $title, priority: $priority, modality: $modality, categoryId: $categoryId, description: $description, dueAt: $dueAt, subjectId: $subjectId)';
+  return 'ActivityInput(title: $title, priority: $priority, modality: $modality, categoryId: $categoryId, description: $description, dueAt: $dueAt, subjectId: $subjectId, status: $status)';
 }
 
 
@@ -259,7 +261,7 @@ abstract mixin class _$ActivityInputCopyWith<$Res> implements $ActivityInputCopy
   factory _$ActivityInputCopyWith(_ActivityInput value, $Res Function(_ActivityInput) _then) = __$ActivityInputCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'titulo') String title,@JsonKey(name: 'prioridad') int priority,@JsonKey(name: 'modalidad') ActivityModality modality,@JsonKey(name: 'categoria_id') String categoryId,@JsonKey(name: 'descripcion') String? description,@JsonKey(name: 'vence_en') DateTime? dueAt,@JsonKey(name: 'materia_id') String? subjectId
+@JsonKey(name: 'titulo') String title,@JsonKey(name: 'prioridad') int priority,@JsonKey(name: 'modalidad') ActivityModality modality,@JsonKey(name: 'categoria_id') String categoryId,@JsonKey(name: 'descripcion') String? description,@JsonKey(name: 'vence_en') DateTime? dueAt,@JsonKey(name: 'materia_id') String? subjectId,@JsonKey(name: 'estado', includeIfNull: false) ActivityStatus? status
 });
 
 
@@ -276,7 +278,7 @@ class __$ActivityInputCopyWithImpl<$Res>
 
 /// Create a copy of ActivityInput
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? priority = null,Object? modality = null,Object? categoryId = null,Object? description = freezed,Object? dueAt = freezed,Object? subjectId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? priority = null,Object? modality = null,Object? categoryId = null,Object? description = freezed,Object? dueAt = freezed,Object? subjectId = freezed,Object? status = freezed,}) {
   return _then(_ActivityInput(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
@@ -285,7 +287,8 @@ as ActivityModality,categoryId: null == categoryId ? _self.categoryId : category
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,dueAt: freezed == dueAt ? _self.dueAt : dueAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,subjectId: freezed == subjectId ? _self.subjectId : subjectId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ActivityStatus?,
   ));
 }
 

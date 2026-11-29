@@ -6,6 +6,7 @@ import 'package:kairo/core/storage/session_controller.dart';
 import 'package:kairo/core/theme/kairo_spacing.dart';
 import 'package:kairo/core/widgets/confirm_dialog.dart';
 import 'package:kairo/core/widgets/kairo_header.dart';
+import 'package:kairo/features/onboarding/presentation/onboarding_screen.dart';
 
 class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
@@ -74,6 +75,20 @@ class MoreScreen extends ConsumerWidget {
                       title: 'Telegram',
                       subtitle: 'Vincula el bot de Kairo',
                       onTap: () => context.go(AppRoutes.telegram),
+                    ),
+                    const Divider(height: 1),
+                    _MoreOption(
+                      icon: Icons.help_outline,
+                      title: 'Cómo funciona Kairo',
+                      subtitle: 'Guía rápida de cada sección',
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          fullscreenDialog: true,
+                          builder: (context) => OnboardingScreen(
+                            onFinish: () => Navigator.of(context).pop(),
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),

@@ -8,6 +8,7 @@ import 'package:kairo/features/capture/data/models/capture.dart';
 import 'package:kairo/features/goals/presentation/controllers/goals_controller.dart';
 import 'package:kairo/features/home/presentation/controllers/agenda_controller.dart';
 import 'package:kairo/features/time_tracking/data/time_records_api.dart';
+import 'package:kairo/features/time_tracking/presentation/controllers/timer_options.dart';
 
 @immutable
 class CaptureState {
@@ -65,6 +66,7 @@ class CaptureController extends Notifier<CaptureState> {
       if (refresh) {
         ref
           ..invalidate(activitiesControllerProvider)
+          ..invalidate(openActivitiesProvider)
           ..invalidate(agendaProvider)
           ..invalidate(timeRecordsProvider)
           ..invalidate(activeGoalsProvider);

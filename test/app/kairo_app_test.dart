@@ -9,6 +9,7 @@ import 'package:kairo/features/activities/data/activities_api.dart';
 import 'package:kairo/features/activities/data/categories_api.dart';
 import 'package:kairo/features/goals/data/goals_api.dart';
 import 'package:kairo/features/home/data/calendar_api.dart';
+import 'package:kairo/features/onboarding/data/onboarding_storage.dart';
 import 'package:kairo/features/time_tracking/data/timer_api.dart';
 
 import '../helpers/fake_activities_api.dart';
@@ -16,6 +17,7 @@ import '../helpers/fake_calendar_api.dart';
 import '../helpers/fake_categories_api.dart';
 import '../helpers/fake_goals_api.dart';
 import '../helpers/fake_timer_api.dart';
+import '../helpers/memory_onboarding_storage.dart';
 import '../helpers/memory_token_storage.dart';
 
 void main() {
@@ -29,6 +31,9 @@ void main() {
         retry: (retryCount, error) => null,
         overrides: [
           tokenStorageProvider.overrideWithValue(MemoryTokenStorage(token)),
+          onboardingStorageProvider.overrideWithValue(
+            MemoryOnboardingStorage(seen: true),
+          ),
           activitiesApiProvider.overrideWithValue(FakeActivitiesApi()),
           calendarApiProvider.overrideWithValue(FakeCalendarApi()),
           timerApiProvider.overrideWithValue(FakeTimerApi()),

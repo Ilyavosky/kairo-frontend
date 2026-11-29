@@ -67,6 +67,7 @@ class KairoTextField extends StatelessWidget {
           decoration: InputDecoration(
             hintText: hint,
             helperText: helperText,
+            helperMaxLines: 3,
             prefixIcon: icon == null
                 ? null
                 : Icon(icon, color: theme.colorScheme.primary),

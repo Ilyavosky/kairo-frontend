@@ -10,6 +10,7 @@ import 'package:kairo/features/activities/data/categories_api.dart';
 import 'package:kairo/features/activities/data/models/activity_category.dart';
 import 'package:kairo/features/goals/presentation/controllers/goals_controller.dart';
 import 'package:kairo/features/goals/presentation/widgets/goal_card.dart';
+import 'package:kairo/features/goals/presentation/widgets/goal_help_card.dart';
 
 class ActiveGoalsPanel extends ConsumerWidget {
   const ActiveGoalsPanel({super.key});
@@ -46,13 +47,27 @@ class ActiveGoalsPanel extends ConsumerWidget {
     Map<String, String> names,
   ) {
     return switch (goals) {
-      AsyncData(:final value) when value.isEmpty => const EmptyState(
-        icon: Icons.flag_outlined,
-        title: 'Aún no tienes metas',
-        message:
-            'Una meta te ayuda a ver si cumples lo que te propones, '
-            'por ejemplo estudiar 5 horas a la semana. '
-            'Toca + para crear la primera.',
+      AsyncData(:final value) when value.isEmpty => const Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              KairoSpacing.page,
+              KairoSpacing.md,
+              KairoSpacing.page,
+              0,
+            ),
+            child: GoalHelpCard(initiallyExpanded: true),
+          ),
+          Expanded(
+            child: EmptyState(
+              icon: Icons.flag_outlined,
+              title: 'Aún no tienes metas',
+              message:
+                  'Ejemplo: estudiar 5 horas a la semana. '
+                  'Toca + para crear la primera.',
+            ),
+          ),
+        ],
       ),
       AsyncData(:final value) => RefreshIndicator(
         onRefresh: () => ref.refresh(activeGoalsProvider.future),
@@ -63,16 +78,20 @@ class ActiveGoalsPanel extends ConsumerWidget {
             KairoSpacing.page,
             96,
           ),
-          itemCount: value.length,
+          itemCount: value.length + 1,
           separatorBuilder: (_, _) => const SizedBox(height: KairoSpacing.md),
-          itemBuilder: (context, index) => GoalCard(
-            item: value[index],
-            categoryName: names[value[index].goal.categoryId],
-            onTap: () => context.go(
-              AppRoutes.goal(value[index].goal.id),
-              extra: value[index],
-            ),
-          ),
+          itemBuilder: (context, index) {
+            if (index == 0) {
+              return const GoalHelpCard();
+            }
+            final item = value[index - 1];
+            return GoalCard(
+              item: item,
+              categoryName: names[item.goal.categoryId],
+              onTap: () =>
+                  context.go(AppRoutes.goal(item.goal.id), extra: item),
+            );
+          },
         ),
       ),
       AsyncError(:final error) => ErrorView(

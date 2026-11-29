@@ -13,6 +13,7 @@ import 'package:kairo/features/activities/data/models/activity_category.dart';
 import 'package:kairo/features/activities/domain/due_label.dart';
 import 'package:kairo/features/goals/data/models/goal.dart';
 import 'package:kairo/features/goals/domain/goal_format.dart';
+import 'package:kairo/features/goals/domain/goal_type.dart';
 import 'package:kairo/features/goals/presentation/controllers/goal_form_controller.dart';
 import 'package:kairo/features/goals/presentation/controllers/goals_controller.dart';
 import 'package:kairo/features/goals/presentation/widgets/goal_card.dart';
@@ -190,8 +191,18 @@ class _GoalDetail extends ConsumerWidget {
               : 'Estuvo activa desde el $validFrom ${goal.validFrom.year}',
           style: theme.textTheme.bodySmall,
         ),
+        const SizedBox(height: KairoSpacing.sm),
+        Text(
+          goal.type == GoalType.time
+              ? 'Suma el tiempo que registras en $name y vuelve a cero en '
+                    'cada periodo.'
+              : 'Cuenta las sesiones que registras en $name y vuelve a cero '
+                    'en cada periodo.',
+          style: theme.textTheme.bodySmall,
+        ),
         const SizedBox(height: KairoSpacing.xl),
         Text('Periodos anteriores', style: theme.textTheme.titleMedium),
+        const SizedBox(height: KairoSpacing.sm),
         const SizedBox(height: KairoSpacing.sm),
         ..._historyItems(ref, theme, history, categoryName),
         if (error != null) ...[

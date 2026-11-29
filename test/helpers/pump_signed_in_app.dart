@@ -12,6 +12,7 @@ import 'package:kairo/features/capture/data/shared_text_source.dart';
 import 'package:kairo/features/events/data/events_api.dart';
 import 'package:kairo/features/goals/data/goals_api.dart';
 import 'package:kairo/features/home/data/calendar_api.dart';
+import 'package:kairo/features/onboarding/data/onboarding_storage.dart';
 import 'package:kairo/features/reminders/data/reminders_api.dart';
 import 'package:kairo/features/reports/data/reports_api.dart';
 import 'package:kairo/features/self_assessment/data/self_assessment_api.dart';
@@ -40,6 +41,7 @@ import 'fake_tags_api.dart';
 import 'fake_telegram_api.dart';
 import 'fake_time_records_api.dart';
 import 'fake_timer_api.dart';
+import 'memory_onboarding_storage.dart';
 import 'memory_token_storage.dart';
 
 Future<MemoryTokenStorage> pumpSignedInApp(
@@ -63,6 +65,7 @@ Future<MemoryTokenStorage> pumpSignedInApp(
   FakeLinkOpener? linkOpener,
   String telegramBot = '',
   bool settle = true,
+  bool onboardingSeen = true,
 }) async {
   final storage = MemoryTokenStorage('token-guardado');
   await tester.pumpWidget(
@@ -70,6 +73,9 @@ Future<MemoryTokenStorage> pumpSignedInApp(
       retry: (retryCount, error) => null,
       overrides: [
         tokenStorageProvider.overrideWithValue(storage),
+        onboardingStorageProvider.overrideWithValue(
+          MemoryOnboardingStorage(seen: onboardingSeen),
+        ),
         subjectsApiProvider.overrideWithValue(subjectsApi ?? FakeSubjectsApi()),
         activitiesApiProvider.overrideWithValue(
           activitiesApi ?? FakeActivitiesApi(),

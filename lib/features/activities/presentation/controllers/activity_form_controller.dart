@@ -5,6 +5,7 @@ import 'package:kairo/features/activities/data/activities_api.dart';
 import 'package:kairo/features/activities/data/models/activity_input.dart';
 import 'package:kairo/features/activities/presentation/controllers/activities_controller.dart';
 import 'package:kairo/features/home/presentation/controllers/agenda_controller.dart';
+import 'package:kairo/features/time_tracking/presentation/controllers/timer_options.dart';
 
 class ActivityFormController extends AsyncNotifier<void> {
   @override
@@ -38,6 +39,7 @@ class ActivityFormController extends AsyncNotifier<void> {
       await action();
       ref
         ..invalidate(activitiesControllerProvider)
+        ..invalidate(openActivitiesProvider)
         ..invalidate(agendaProvider);
     });
     if (ref.mounted) {

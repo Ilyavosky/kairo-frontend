@@ -29,6 +29,12 @@ class GoalCard extends StatelessWidget {
     );
     final percent = GoalFormat.percent(progress.percent);
     final name = categoryName ?? 'Categoría';
+    final remaining = progress.target - progress.progress;
+    final missing = GoalFormat.amount(goal.type, remaining < 0 ? 0 : remaining);
+    final hint = progress.achieved
+        ? 'Ya alcanzaste el mínimo de ${goal.period.current.toLowerCase()}.'
+        : 'Te faltan $missing para cumplirla '
+              '${goal.period.current.toLowerCase()}.';
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -46,7 +52,7 @@ class GoalCard extends StatelessWidget {
                   ),
                   GoalStatus(
                     achieved: progress.achieved,
-                    pendingLabel: 'En progreso',
+                    pendingLabel: 'Por cumplir',
                   ),
                 ],
               ),
@@ -80,6 +86,8 @@ class GoalCard extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: KairoSpacing.xs),
+              Text(hint, style: theme.textTheme.bodySmall),
             ],
           ),
         ),
